@@ -47,6 +47,15 @@ brew install devicefarmer/tap/stc
 stc --version
 ```
 
+If `brew list --formula --full-name` shows `stc` from another tap, remove its
+installed versions before installing from `devicefarmer/tap`. For the preview
+tap, run the following command and then retry the installation above. For
+another tap, substitute its full formula name.
+
+```sh
+HOMEBREW_NO_AUTOREMOVE=1 brew uninstall --force --formula mdub1na/stc/stc
+```
+
 Install Android SDK Platform-Tools separately for remote ADB. Run `stc auth login --server URL` with your farm URL to sign in. The CLI stores the access token in macOS Keychain. [CLI usage guide](https://github.com/DeviceFarmer/stc#readme)
 
 ## Update the stc formula
@@ -64,11 +73,21 @@ Create that directory if this is the tap's first formula, then run the
 install and test commands.
 
 ```sh
-brew install --build-from-source devicefarmer/tap/stc
-brew test devicefarmer/tap/stc
+brew install --build-from-source devicefarmer/tap/stc &&
+  brew test devicefarmer/tap/stc
 ```
 
-Use `brew upgrade --build-from-source devicefarmer/tap/stc` if an earlier version of this formula is installed. The formula test checks `stc --version` against the release version and exercises help for `auth login` and `adb list`. Include the generated formula in a pull request to this tap.
+If an earlier version from this tap is installed, run
+`brew upgrade --build-from-source devicefarmer/tap/stc` before running the
+formula test. To retest formula changes for the same npm version, rebuild the
+installed keg and run its test.
+
+```sh
+brew reinstall --build-from-source devicefarmer/tap/stc &&
+  brew test devicefarmer/tap/stc
+```
+
+The formula test checks `stc --version` against the release version and exercises help for `auth login` and `adb list`. Include the generated formula in a pull request to this tap.
 
 ## License
 
