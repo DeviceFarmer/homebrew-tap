@@ -3,6 +3,7 @@ require "language/node"
 class Stc < Formula
   include Language::Node::Shebang
 
+  # CI probe, do not merge.
   desc "Command-line client for Smartphone Test Farm"
   homepage "https://github.com/DeviceFarmer/stc"
   url "https://registry.npmjs.org/@devicefarmer/stc/-/stc-0.1.0.tgz"
