@@ -2,24 +2,26 @@
 
 ## Contents
 
-- [Destiny](#destiny)
+- [About](#about)
 - [Project structure](#project-structure)
 - [Stack and tools](#stack-and-tools)
 - [Install stc](#install-stc)
 - [Update the stc formula](#update-the-stc-formula)
 - [License](#license)
 
-## Destiny
+## About
 
-This tap distributes DeviceFarmer tools to macOS users through Homebrew. Its first formula will install `stc`, the command-line client for signing in to STF and connecting local ADB to Android devices on an STF farm. [DeviceFarmer stc](https://github.com/DeviceFarmer/stc)
+This tap distributes DeviceFarmer tools to macOS users through Homebrew. Its `stc` formula installs the command-line client for signing in to STF and connecting local ADB to Android devices on an STF farm. [DeviceFarmer stc](https://github.com/DeviceFarmer/stc)
 
-The tap has a formula template and update script. It will ship its first
-formula after the first npm release of `@devicefarmer/stc`. [npm package](https://www.npmjs.com/package/@devicefarmer/stc)
+The formula installs the published [npm package](https://www.npmjs.com/package/@devicefarmer/stc). A template and an update script generate it for each release.
 
 ## Project structure
 
 ```text
 .
+├── .github/                 # CI (brew test-bot on macOS) and Dependabot for actions
+├── Formula/                 # Formulae, generated from the templates in script/
+│   └── stc.rb
 ├── script/                  # Tools for preparing formula updates
 │   ├── stc.rb.in              # Defines how Homebrew installs and tests the compiled CLI
 │   └── update-stc-formula     # Fetches a release and generates its checksummed formula
@@ -28,7 +30,7 @@ formula after the first npm release of `@devicefarmer/stc`. [npm package](https:
 └── README.md                # Installation and release maintenance instructions
 ```
 
-The update script creates `Formula/stc.rb` after it fetches a published release. Formula files live in `Formula/`.
+The update script regenerates `Formula/stc.rb` from a published release.
 
 ## Stack and tools
 
@@ -40,7 +42,7 @@ The update script creates `Formula/stc.rb` after it fetches a published release.
 
 ## Install stc
 
-After the first formula is merged, install `stc` on macOS and check the installed version.
+Install `stc` on macOS and check the installed version.
 
 ```sh
 brew install devicefarmer/tap/stc
@@ -60,7 +62,7 @@ Install Android SDK Platform-Tools separately for remote ADB. Run `stc auth logi
 
 ## Update the stc formula
 
-After `@devicefarmer/stc` is published, run the update script from the tap checkout. Replace `RELEASE_VERSION` with the published `MAJOR.MINOR.PATCH` version, without a `v` prefix.
+After a new `@devicefarmer/stc` version is published, run the update script from the tap checkout. Replace `RELEASE_VERSION` with the published `MAJOR.MINOR.PATCH` version, without a `v` prefix.
 
 ```sh
 ./script/update-stc-formula RELEASE_VERSION
@@ -68,9 +70,8 @@ After `@devicefarmer/stc` is published, run the update script from the tap check
 
 Review the URL and SHA-256 in `Formula/stc.rb`. If needed, add the tap locally
 with `brew tap devicefarmer/tap`. To verify the formula on macOS, copy it
-to `Formula/` in the checkout reported by `brew --repository devicefarmer/tap`.
-Create that directory if this is the tap's first formula, then run the
-install and test commands.
+to `Formula/` in the checkout reported by `brew --repository devicefarmer/tap`,
+then run the install and test commands.
 
 ```sh
 brew install --build-from-source devicefarmer/tap/stc &&
@@ -87,7 +88,7 @@ brew reinstall --build-from-source devicefarmer/tap/stc &&
   brew test devicefarmer/tap/stc
 ```
 
-The formula test checks `stc --version` against the release version and exercises help for `auth login` and `adb list`. Include the generated formula in a pull request to this tap.
+The formula test checks `stc --version` against the release version and exercises help for `auth login` and `adb list`. Include the generated formula in a pull request to this tap. CI runs `brew test-bot` on it, which checks style and audit and installs and tests the formula.
 
 ## License
 
